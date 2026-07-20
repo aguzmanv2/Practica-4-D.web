@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, UserPlus } from 'lucide-react';
+import GoogleAuthButton from '../components/auth/GoogleAuthButton.jsx';
 import { Input } from '../components/ui/index.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import api from '../services/api.js';
@@ -66,6 +67,12 @@ export default function RegisterPage() {
 
               <h1 className="auth-title">Registra tu cuenta</h1>
               <p className="auth-subtitle">Completa los campos para crear tu cuenta</p>
+
+              <GoogleAuthButton
+                mode="register"
+                onAuthenticated={login}
+                onError={setServerError}
+              />
 
               <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
                 <div>

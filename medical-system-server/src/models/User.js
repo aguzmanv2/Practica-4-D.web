@@ -4,13 +4,28 @@ import { ROLE_VALUES, ROLES } from '../constants/roles.js';
 
 const userSchema = new mongoose.Schema(
   {
-    cedula: {
+    authProvider: {
       type: String,
-      required: true,
+      enum: ['local', 'google'],
+      default: 'local',
+      required: true
+    },
+    googleId: {
+      type: String,
       trim: true,
       unique: true,
       sparse: true,
       index: true
+    },
+    cedula: {
+      type: String,
+      trim: true,
+      unique: true,
+      sparse: true,
+      index: true,
+      required() {
+        return this.authProvider !== 'google';
+      }
     },
     email: {
       type: String,
@@ -37,9 +52,11 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: true,
       minlength: 6,
-      select: false
+      select: false,
+      required() {
+        return this.authProvider !== 'google';
+      }
     },
     rol: {
       type: String,
@@ -62,7 +79,7 @@ userSchema.pre('save', async function hashPassword(next) {
     this.email = this.correo;
   }
 
-  if (!this.isModified('password')) {
+  if (!this.password || !this.isModified('password')) {
     return next();
   }
 

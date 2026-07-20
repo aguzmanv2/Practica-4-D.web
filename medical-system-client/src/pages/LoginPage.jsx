@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Facebook, Linkedin, LogIn, X } from 'lucide-react';
 import { Input } from '../components/ui/index.jsx';
+import GoogleAuthButton from '../components/auth/GoogleAuthButton.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import api from '../services/api.js';
 
@@ -69,6 +70,12 @@ export default function LoginPage() {
                   </button>
                 ))}
               </div>
+
+              <GoogleAuthButton
+                mode="login"
+                onAuthenticated={login}
+                onError={setServerError}
+              />
 
               <p className="auth-note">O usa tu número de identificación</p>
 

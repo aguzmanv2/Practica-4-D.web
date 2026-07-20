@@ -111,6 +111,21 @@
   text-transform: uppercase;
 }
 
+.auth-google-wrap {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-google-wrap > div {
+  width: 100%;
+}
+
+.auth-google-wrap iframe {
+  width: 100% !important;
+  max-width: 100%;
+}
+
 .auth-form {
   margin-top: 1.5rem;
   display: flex;

@@ -1,15 +1,22 @@
-import 'dotenv/config';
-import http from 'http';
-import app from './app.js';
-import { connectDB } from './config/db.js';
-import { initializeRealtime } from './realtime/socket.js';
+import dotenv from 'dotenv';
+
+dotenv.config({
+  path: new URL('../.env', import.meta.url)
+});
 
 const PORT = process.env.PORT || 4000;
 
 const startServer = async () => {
+  const [{ default: app }, { connectDB }, { initializeRealtime }, httpModule] = await Promise.all([
+    import('./app.js'),
+    import('./config/db.js'),
+    import('./realtime/socket.js'),
+    import('http')
+  ]);
+
   await connectDB();
 
-  const server = http.createServer(app);
+  const server = httpModule.createServer(app);
   initializeRealtime(server);
 
   server.listen(PORT, () => {

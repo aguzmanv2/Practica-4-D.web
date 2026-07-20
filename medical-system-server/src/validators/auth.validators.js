@@ -17,3 +17,7 @@ export const loginValidator = [
   body('identificador').trim().notEmpty().withMessage('La cedula o el correo son obligatorios'),
   body('password').notEmpty().withMessage('La contrasena es obligatoria')
 ];
+
+export const googleAuthValidator = [
+  body('credential').trim().notEmpty().withMessage('La credencial de Google es obligatoria')
+];
